@@ -1,10 +1,26 @@
 {
   "start": [
-    "A #prompt_type# to #scamper# #factor#",
-    "A #prompt_type# to #scamper# #attribute#",
-    "A #prompt_type# to make an analogy to #analogy#",
+    "#combinatorial_prompt#",
+    "#combinatorial_prompt#",
+    "#collision_prompt#",
+    "#mutation_prompt#",
+    "#ritual_prompt#",
+    "#micro_prompt#",
+    "#bloom_prompt#",
+    "#action_prompt#",
+    "#recipe_prompt#",
+    "#reset_prompt#",
     "#prompt#",
     "#prompt#"
+  ],
+  "easter_egg": [
+    "WAT. The grammar has noticed you. Ask it a question it cannot answer.",
+    "42 seconds: design the answer before anyone agrees on the question.",
+    "A small bird has rearranged the prompt. Follow its version.",
+    "The prompt is inside the prompt. Remove one level and begin again.",
+    "You found the trapdoor. Trade this strategy for a question nobody asked.",
+    "The missing rule was: let the error keep talking.",
+    "7/3: Keep seven possibilities alive. Prune three. What grows in the gap?"
   ],
   "prompt_type": [
     "provocation",
@@ -57,14 +73,331 @@
     "#constraint_sentence#",
     "#repetition_sentence#"
   ],
+  "combinatorial_prompt": [
+    "First, try to #operation# #target#. Then #lens_instruction#. Finally, #constraint_instruction#.",
+    "Imagine #scenario#. #operation.capitalize# #target#. #twist_instruction#",
+    "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#."
+  ],
+  "collision_prompt": [
+    "Combine #thing# with #thing#. #collision_question#",
+    "Let #thing# solve the problem of #thing#. #collision_question#",
+    "Replace #target# with #thing#. #collision_question#"
+  ],
+  "mutation_prompt": [
+    "#mutation.capitalize# the #artifact#. Keep only #quality#. #mutation_question#",
+    "Imagine the #artifact# was made by #persona#. #mutation_question#",
+    "Make the #artifact# behave like #thing#. #mutation_question#"
+  ],
+  "ritual_prompt": [
+    "For #duration#, #ritual_action#. #reveal#",
+    "Refuse to #forbidden_action#; #ritual_action#. #reveal#",
+    "Make a tiny ceremony of #target#. #reveal#"
+  ],
+  "micro_prompt": [
+    "Before doing anything else, #micro_action#. #micro_question#",
+    "Change exactly one #small_thing#. #micro_question#",
+    "Spend #duration# considering a single #small_thing#. Then stop. #micro_question#"
+  ],
+  "bloom_prompt": [
+    "Name the smallest living part of the idea. What conditions would help it spread?",
+    "Give #growth_seed# room to grow. What must you stop controlling?",
+    "Prune the most obvious branch. What gets light now?",
+    "Let the least useful branch grow unchecked for one round. What new use appears?",
+    "Move the idea into #habitat#. What adapts first?",
+    "What could this idea reproduce without your help?",
+    "Let #growth_seed# grow somewhere it does not belong. What new form survives?",
+    "What are you calling a weed that might be the whole garden?"
+  ],
+  "action_prompt": [
+    "Turn this into a call to action: #action_step#. Who is it for?",
+    "What is the smallest next action? Who can do it in #time_limit#?",
+    "Make the next step visible: #action_step#. How will you know it happened?",
+    "Before explaining the idea, #action_step#. What changed?",
+    "Remove every reason to delay #action_step# except one. Keep that one.",
+    "Make an invitation, not an instruction. What action should someone take next?",
+    "Turn the insight into one verb. What can someone do before they agree with you?"
+  ],
+  "recipe_prompt": [
+    "Write the work as a recipe: #recipe_step#, #recipe_step#, then #recipe_step#. Which step does the real work?",
+    "Remove #ingredient# from the recipe. What new version is still possible?",
+    "Make #ingredient# the only ingredient. What does the process become?",
+    "Swap the first and last steps. What does the recipe taste like now?",
+    "Keep the recipe, change the cook: how would #persona# alter the method?",
+    "Serve the result before it is finished. What feedback becomes impossible to ignore?",
+    "Write a recipe for the mistake you keep making. What is its secret ingredient?"
+  ],
+  "reset_prompt": [
+    "Take one slow breath. On the exhale, name one assumption you can test.",
+    "Do a small dance before revising. Which part still has rhythm?",
+    "Step away for #duration#. When you return, notice what you did not miss.",
+    "Take a shower or walk around the block. Bring back one question, not an answer.",
+    "Change your posture, then read the problem aloud as if it belonged to someone else.",
+    "Put the problem down for one song. What idea came along anyway?",
+    "Close the tabs. Look out a window. What is still worth doing?"
+  ],
+  "operation": [
+    "reverse", "remove", "swap", "shrink", "enlarge", "delay", "accelerate",
+    "freeze", "repeat", "misplace", "rename", "translate", "silence", "expose",
+    "hide", "give away", "make a ritual of", "invert", "borrow", "split", "merge",
+    "misunderstand", "animate", "de-automate", "make the opposite of", "simplify",
+    "complicate", "bury", "disassemble", "misremember", "decentralize", "overdecorate", "outsource",
+    "rotate", "demote", "promote", "fragment", "reassemble", "subtract", "feed", "starve",
+    "replace", "protect", "abandon", "interrupt", "reroute", "flatten", "humanize", "defer", "rehearse"
+  ],
+  "target": [
+    "the most obvious assumption", "the unspoken rule", "the least important detail",
+    "the last step", "the first step", "the bottleneck", "the side effect", "the exception",
+    "the boundary", "the waiting", "the handoff", "the naming", "the cost", "the audience",
+    "the tool nobody likes", "the part that already works", "the part no one can explain",
+    "the thing you are protecting", "the thing you are avoiding", "the default", "the failure",
+    "the smallest moving part", "the most expensive component", "the error message", "the empty space",
+    "the missing person", "the deadline", "the source of friction", "the safest assumption",
+    "the thing that cannot be measured", "the thing you would never show", "the first impression",
+    "the meeting no one scheduled", "the assumption no one admits", "the person who cleans up",
+    "the most successful workaround", "the thing hiding in plain sight", "the first five minutes",
+    "the final unanswered question", "the hand-written note", "the incentive nobody sees",
+    "the promise you cannot keep", "the boundary everyone crosses", "the resource everyone assumes is free",
+    "the story told after failure", "the quietest stakeholder", "the step everyone skips",
+    "the outcome you would not measure", "the feature nobody requested", "the ritual before the work begins"
+  ],
+  "lens_instruction": [
+    "look at the result through the lens of #lens#",
+    "ask what #persona# would notice first",
+    "borrow one rule from #domain#",
+    "translate the result into #medium#",
+    "describe it to #audience# without using nouns",
+    "pretend the result is an ecosystem with one keystone species",
+    "ask what becomes possible if the opposite is true",
+    "look for the part that would confuse a future archaeologist",
+    "find the hidden audience for this version",
+    "explain the result as if it were a rumor",
+    "frame the result as a scientific hypothesis",
+    "ask how a child would misuse it",
+    "imagine #audience# inherits it",
+    "make the hidden cost visible to #audience#",
+    "describe what changes after one year",
+    "ask what the result makes easier to ignore",
+    "treat the constraint as a collaborator",
+    "map who gains and who loses",
+    "turn the result into a rumor someone believes",
+    "find the smallest audience that needs it",
+    "ask what the result looks like from underneath",
+    "borrow a design principle from #domain#"
+  ],
+  "constraint_instruction": [
+    "use only #material#", "work without #resource#", "finish in #time_limit#",
+    "preserve #detail# while changing everything else", "make it useful to #audience#",
+    "allow exactly #step_count#", "leave a deliberate #failure_type#",
+    "make no new parts", "explain it to #persona# in one sentence",
+    "make the result impossible to scale up", "remove the most convenient tool",
+    "keep the cost at zero", "make the instructions fit on a matchbook",
+    "let the least experienced person decide",
+    "make the first version with your eyes closed",
+    "keep one part deliberately unfinished",
+    "make it work for one person on a bad day",
+    "remove all written instructions",
+    "limit yourself to the tools within arm’s reach",
+    "make the result reversible",
+    "complete it without using the word ‘better’",
+    "make the first attempt public before it feels ready",
+    "reserve one-third of the effort for surprises",
+    "allow one harmless failure",
+    "do not use the obvious material",
+    "finish before anyone can ask for a meeting"
+  ],
+  "twist_instruction": [
+    "Keep the first mistake. What does it know?",
+    "Now remove the part you are proudest of.",
+    "Let the side effect become the main feature.",
+    "Assume the constraint is trying to help you.",
+    "Do the reverse, but keep the same outcome.",
+    "What changes if this is the answer to a different question?",
+    "Give the problem a motive. What does it want?",
+    "Stop when it becomes almost, but not quite, useful."
+  ],
+  "scenario": [
+    "the solution is discovered by future archaeologists",
+    "you have inherited a machine no one understands",
+    "the brief was written by your opposite",
+    "the work must survive a power cut and a rumor",
+    "your only collaborator is a very literal ghost",
+    "the prototype has already escaped into the world",
+    "someone has removed all the labels",
+    "the deadline is yesterday, but nobody has noticed"
+  ],
+  "thing": [
+    "an apology", "a weather vane", "a public library", "a rumor", "a recipe", "a locked door",
+    "a migratory bird", "a chess clock", "a shadow", "a museum after closing", "an outdated map",
+    "a birthday party", "a broken escalator", "a black hole", "a waiting room", "a small act of sabotage",
+    "the color blue", "the concept of debt", "a lullaby", "a queue", "a seed", "a counterfeit key",
+    "a reversible jacket", "an empty stage", "a lost sock", "a tax form", "a ghost",
+    "a vending machine", "the last page", "a weather forecast", "a childhood superstition",
+    "a badly translated menu", "a map with no labels", "a very patient dog"
+  ],
+  "collision_question": [
+    "What surprising need does the hybrid satisfy?",
+    "Which part refuses to combine? Keep it.",
+    "What new problem does this accidentally solve?",
+    "Describe the result without naming either ingredient.",
+    "What would make this combination indispensable?",
+    "Which ingredient should be allowed to change the rules?"
+  ],
+  "mutation": [
+    "mislabel", "freeze", "translate", "reverse", "compress", "give away", "hide", "overload",
+    "silence", "unplug", "duplicate", "misplace", "age", "simplify", "animate", "miniaturize",
+    "disassemble", "overdecorate", "misremember"
+  ],
+  "artifact": [
+    "plan", "prototype", "checklist", "meeting", "interface", "story", "diagram", "tool",
+    "calendar", "room", "workflow", "promise", "recipe", "question", "roadmap", "draft",
+    "problem statement", "budget", "map", "presentation", "instruction manual", "waiting list"
+  ],
+  "quality": [
+    "the inconvenience", "one uncomfortable truth", "the least useful feature", "a single verb",
+    "the user’s first impression", "the part nobody can explain", "the cost", "one tiny delight",
+    "the error", "the silence between steps"
+  ],
+  "mutation_question": [
+    "What new behavior appears?",
+    "Which part becomes more honest?",
+    "What does the mutation reveal about the original?",
+    "What would you keep if you had to start again?",
+    "Who benefits from this strange version?"
+  ],
+  "duration": [
+    "one minute", "one full day", "the length of a song", "three attempts", "a week",
+    "one breath", "one unhurried minute", "exactly 42 seconds"
+  ],
+  "ritual_action": [
+    "make the decision without naming the problem",
+    "let the newest person set the order",
+    "work only with what was discarded",
+    "ask the object what it wants",
+    "write the solution with your non-dominant hand",
+    "change seats before choosing",
+    "make one version for someone who will never use it",
+    "explain each step to an imaginary houseplant"
+  ],
+  "reveal": [
+    "What changed when you stopped optimizing?",
+    "Notice what the ritual made visible.",
+    "Keep the part that surprised you.",
+    "Which rule did you follow without noticing?",
+    "What would happen if you kept this version?"
+  ],
+  "forbidden_action": [
+    "make a list", "ask for permission", "open a new tab", "explain the idea", "choose the obvious option",
+    "fix the first mistake", "use your favorite tool", "decide what success means"
+  ],
+  "micro_action": [
+    "write down the assumption you are least willing to test",
+    "change one noun in the brief",
+    "describe the problem as a weather forecast",
+    "remove one word from the goal",
+    "draw the solution from memory",
+    "ask the quietest object in the room for advice",
+    "name the thing you keep stepping around",
+    "make the smallest possible version badly"
+  ],
+  "micro_question": [
+    "What did that make easier to see?",
+    "What is now impossible?",
+    "What would you try if this were already working?",
+    "Which detail got louder?",
+    "What is the next move that feels slightly wrong?",
+    "What did you learn by changing so little?"
+  ],
+  "small_thing": [
+    "word", "step", "color", "sound", "tool", "boundary", "assumption", "audience",
+    "detail", "deadline", "ingredient", "rule"
+  ],
+  "growth_seed": [
+    "a discarded detail", "an unanswered question", "a happy accident", "the least likely user",
+    "one small annoyance", "the mistake", "a borrowed idea", "the part everyone ignores",
+    "a feature nobody requested", "an unfinished sentence"
+  ],
+  "habitat": [
+    "a school lunchroom", "a place with no electricity", "the hands of a stranger",
+    "a world with one less word", "a library after closing", "a different century",
+    "an environment with no instructions", "the edge of the map"
+  ],
+  "action_step": [
+    "send one message", "draw one version", "ask one person", "remove one requirement",
+    "make one small test", "write a one-sentence invitation", "book fifteen minutes",
+    "show the unfinished thing to someone new", "name the next decision"
+  ],
+  "recipe_step": [
+    "discard the instruction you trust most", "add one constraint", "taste before naming it",
+    "leave out the obvious ingredient", "borrow a tool from a different craft",
+    "wait for the mixture to change", "serve the result to someone who did not ask for it",
+    "repeat until the texture changes", "write down the mistake", "let the newest person season it"
+  ],
+  "ingredient": [
+    "a rule", "a deadline", "one question", "a single tool", "a lucky accident",
+    "a borrowed hour", "an empty box", "the thing that went wrong", "a constraint",
+    "one name", "the silence", "a small inconvenience"
+  ],
+  "lens": [
+    "a conspiracy", "a weather system", "an ecosystem", "a board game", "a public transit map",
+    "a ghost story", "a supply chain", "a recipe", "a courtroom", "a child’s drawing",
+    "a beehive", "a broken instrument", "a heist", "a neighborhood", "a fossil record",
+    "a dream that keeps changing"
+  ],
+  "domain": [
+    "cartography", "mycology", "comedy", "queueing theory", "stage magic", "urban planning",
+    "bird migration", "cooking", "cryptography", "playground design", "an unfamiliar sport",
+    "restoration", "weather forecasting", "folklore", "improvised music", "theatre lighting"
+  ],
+  "medium": [
+    "a postcard", "a drum pattern", "a recipe with one ingredient", "a map with no labels",
+    "a set of stage directions", "a three-panel comic", "a weather report", "a knock at the door",
+    "a museum audio guide", "a note passed in class"
+  ],
+  "audience": [
+    "a skeptical child", "a future archaeologist", "a very tired expert", "a stranger on a train",
+    "someone who has never seen the problem", "the person who cleans up afterward",
+    "your past self", "a committee of housecats", "the next person in line", "a friendly rival"
+  ],
+  "persona": [
+    "a trickster", "a patient archivist", "a skeptical child", "a retired detective",
+    "a visiting alien", "a sleep-deprived engineer", "a very literal ghost", "a benevolent saboteur",
+    "a future archaeologist", "a magician with stage fright", "a cat who owns the building",
+    "your most honest rival", "a committee of houseplants", "someone from a different century"
+  ],
+  "material": [
+    "one color", "borrowed objects", "paper and string", "the contents of your pockets",
+    "one freely available tool", "words cut from an old document", "light and shadow",
+    "materials you would normally throw away", "a single sound", "whatever is already in the room"
+  ],
+  "resource": [
+    "the internet", "a deadline", "your favorite tool", "electricity", "a screen", "your dominant hand",
+    "the word ‘and’", "the color black", "a budget", "the most experienced person"
+  ],
+  "time_limit": [
+    "five minutes", "one song", "the time before the kettle boils", "the next thirty seconds",
+    "one lunch break", "the time it takes to walk around the block", "a single breath"
+  ],
+  "detail": [
+    "one useless detail", "the original mistake", "the color of the first draft", "the awkward pause",
+    "the least popular feature", "the name nobody likes", "one small delight"
+  ],
+  "number": [
+    "one", "two", "three", "five", "seven", "twelve", "forty-two"
+  ],
+  "step_count": [
+    "one step", "two steps", "three steps", "five steps", "seven steps", "twelve steps"
+  ],
+  "failure_type": [
+    "useful mistake", "missing piece", "contradiction", "gap in the instructions", "false start"
+  ],
   "combine_sentence": [
     "Can you merge #factor.lowercase.s#?",
     "Could combining #factor.lowercase.s# or #factor.lowercase.s# be an improvement?",
     "What about some sort of combination of #factor.lowercase.s#?"
   ],
   "adapt_sentence": [
-    "Can you think of a #relation.lowercase# from nature? How is the subject like #nature.lowercase.a#? Try making a #list.lowercase#. What #relation.lowercase.s# do you see?",
-    "Can you think of a #relation.lowercase# from another field? How is the subject like #field.lowercase#? Try making a #list.lowercase#. What #relation.lowercase.s# do you see?"
+    "Can you think of #relation.lowercase.a# from nature? How is the subject like #nature.lowercase.a#? Try making #list.lowercase.a#. What #relation.lowercase.s# do you see?",
+    "Can you think of #relation.lowercase.a# from another field? How is the subject like #field.lowercase#? Try making #list.lowercase.a#. What #relation.lowercase.s# do you see?"
   ],
   "modify_sentence": [
     "What can we modify? #factor.capitalize#? #factor.capitalize#? #factor.capitalize#?",
@@ -88,13 +421,13 @@
   "exaggerate_sentence": [
     "Exaggerate a rule until it becomes the subject.",
     "Exaggerate #factor.lowercase.a# until it breaks. What do you learn?",
-    "What if you pushed #attribute.lowercase# to its absolute logical extreme?"
+    "What if you pushed #descriptive_attribute.lowercase# to its absolute logical extreme?"
   ],
   "invert_sentence": [
     "What is most appealing about the subject? Can you invert it?",
     "What expectations do others have? Can you flip them inside-out?",
     "Reverse figure and ground. Can you change the problem definition so that the subject becomes the context and the context becomes the subject?",
-    "What about the relationships involved? Can you reverse them? What if #people.lowercase.s# became #people.lowercase.s#?"
+    "What about the relationships involved? Can you reverse them? What if #role.lowercase# took the place of #role.lowercase#?"
   ],
   "exapt_sentence": [
     "Can you apply these rules in a different space? Which rules are generalizable?",
@@ -105,7 +438,7 @@
   "backwards_sentence": [
     "Start from the end and work backwards to now.",
     "Imagine the end state. Describe it in a sentence. How do we get there from now?",
-    "What is the final #process_attribute#? What must immediately precede it?"
+    "What is the final #process_attribute# step? What must immediately precede it?"
   ],
   "subtract_sentence": [
     "What can you safely remove? Remove it.",
@@ -120,7 +453,7 @@
   ],
   "paradox_sentence": [
     "Make it #attribute.lowercase#, yet #attribute.lowercase#.",
-    "How can it be simultaneously #descriptive_attribute# and #descriptive_attribute#?",
+    "How can it be both #attribute.lowercase# and #attribute.lowercase#?",
     "Embrace the contradiction. What is the exact opposite of the core #factor.lowercase#? Do both."
   ],
   "scale_sentence": [
@@ -136,7 +469,7 @@
     "Describe the subject as if it were a weather pattern."
   ],
   "emotional_sentence": [
-    "What would make this #emotion#?",
+    "What would make this a moment of #emotion#?",
     "Design for #emotion#. How does it change the #factor.lowercase#?",
     "Remove all #emotion# from the #process.lowercase#."
   ],
@@ -180,8 +513,8 @@
   ],
   "constraint_sentence": [
     "You are no longer allowed to use #factor.lowercase.s#.",
-    "Complete the task using only #descriptive_attribute.lowercase# materials.",
-    "You must incorporate a #nature.lowercase# into the final design.",
+    "Complete the task using only #attribute.lowercase# materials.",
+    "You must incorporate #nature.lowercase.a# into the final design.",
     "The solution must be easily explainable to a dog.",
     "Design the #process.lowercase# so it can be executed in complete darkness."
   ],
@@ -201,9 +534,8 @@
     "movement"
   ],
   "factor": [
-    "#attribute#",
+    "#descriptive_attribute#",
     "#unit#",
-    "#people#",
     "#purpose#",
     "#process#",
     "priority",
@@ -237,14 +569,13 @@
     "medium"
   ],
   "attribute": [
-    "descriptive attribute (#descriptive_attribute#, #descriptive_attribute#, #descriptive_attribute#...)",
-    "process attribute (#process_attribute#, #process_attribute#, #process_attribute#...)",
-    "cost (to customer, retailer, wholesaler, manufacturer...)",
-    "social attribute (e.g. #social#)"
+    "simple", "complex", "visible", "invisible", "cheap", "expensive", "fragile", "robust",
+    "fast", "slow", "formal", "playful", "familiar", "strange", "useful", "useless",
+    "silent", "loud", "temporary", "permanent", "generous", "selfish", "predictable", "absurd"
   ],
   "descriptive_attribute": [
     "substance",
-    "structure ",
+    "structure",
     "#structure#",
     "color",
     "shape",
@@ -264,15 +595,15 @@
     "tension"
   ],
   "people": [
-    "lead",
-    "team",
+    "the lead",
+    "the team",
     "experts",
-    "audience",
-    "customer",
-    "hero",
-    "villain",
-    "others",
-    "yourself",
+    "the audience",
+    "a customer",
+    "a hero",
+    "a villain",
+    "other people",
+    "you",
     "a stranger",
     "your worst enemy",
     "a historian 500 years from now",
@@ -282,6 +613,11 @@
     "a ghost",
     "an accountant",
     "a saboteur"
+  ],
+  "role": [
+    "the lead", "a team", "an expert", "the audience", "the customer", "the hero", "the villain",
+    "a stranger", "your worst enemy", "a historian 500 years from now", "a jury", "an alien",
+    "a committee of children", "a ghost", "an accountant", "a saboteur", "you"
   ],
   "purpose": [
     "purpose",
@@ -299,7 +635,7 @@
     "marketing",
     "manufacturing",
     "selling",
-    "function",
+    "operation",
     "timing"
   ],
   "social": [
@@ -360,7 +696,7 @@
     "speed",
     "duration",
     "tempo",
-    "deadlines"
+    "deadline"
   ],
   "value": [
     "value",
@@ -376,7 +712,7 @@
   "differentiator": [
     "strength",
     "differentiator",
-    "unique",
+    "uniqueness",
     "advantage"
   ],
   "bottleneck": [
@@ -438,12 +774,12 @@
   ],
   "nature": [
     "seed",
-    "dna",
-    "seasons",
-    "tides",
+    "genetic code",
+    "seasonal cycles",
+    "tidal cycles",
     "savanna",
     "rainforest",
-    "ecology",
+    "ecosystem",
     "wetland",
     "river",
     "ocean",
@@ -452,16 +788,16 @@
     "plant",
     "insect",
     "symbiotic relationship",
-    "predator/prey",
+    "predator/prey relationship",
     "ant",
     "bee",
     "beaver",
     "keystone species",
-    "surge strategy",
+    "survival strategy",
     "selection pressure",
-    "r-selection/k-selection",
+    "r/K selection",
     "mycelium",
-    "murmurations",
+    "murmuration",
     "erosion",
     "gravity",
     "parasitism",

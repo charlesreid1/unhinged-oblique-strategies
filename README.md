@@ -1,63 +1,58 @@
-# obliquie-strategies-bot
+# Oblique Strategies, generated
 
-Yo dawg, we heard you like procedurally generated oblique strategies, so we put some procedural generation in your oblique strategies 
+A playful prompt generator inspired by Oblique Strategies and procedural text. Instead of drawing from a fixed deck, it recombines creative operations, targets, points of view, constraints, and strange ingredients into new provocations.
 
-Forked from <https://github.com/gordonbrander/prompt_generator>.
-
-See <https://subconscious.substack.com/p/prompt-generator>.
-
-## How to use it
-
-Close your eyes.
-
-Would a shower help clear things up?
-
-Partition your thoughts into two bins.
-
-Prepare your anus.
-
-Run the script.
-
-Now, receive the prompt and ask yourself... in what ways might I expand it? Try rewriting it into a tweet-sized provocation.
-
-- What does it remind you of? Try mixing that into the prompt.
-- What examples, anecdotes can you include?
-- Can you expand on the prompt with a "why" explanation?
+The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots. The grammar also includes collisions, growth prompts, calls to action, recipe prompts, reset rituals, mutations, and the original prompt families.
 
 ## Install
 
-Requirements: Python 3.x, Pip, all that jazz
+Requires Python 3 and the dependencies in `requirements.txt`.
 
-To clone the repository and install the dependencies:
-
-```
+```sh
 git clone https://github.com/charlesreid1/oblique-strategies
-cd oblique-stragies
-```
-
-Make a virutal environment (optional):
-
-```
-python -m virtualenv -p python3.7 .virtualenv
-source .virtualenv/bin/activate
-```
-
-Install dependencies:
-
-```
-pip install -r requirements.txt
+cd oblique-strategies
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
 ## Run
 
-From the `prompt_generator` directory:
+Generate one strategy:
 
-```
+```sh
 python runtracery.py grammars/prompt.json
 ```
 
-This will print a prompt on the console, such as...
+Generate a batch, or make a draw repeatable with a seed:
 
+```sh
+python runtracery.py grammars/prompt.json --count 12
+python runtracery.py grammars/prompt.json --count 5 --seed 42
 ```
-Wat?
+
+There is a 1% chance per prompt that a hidden prompt slips into a regular draw. Summon one on purpose, or turn surprises off:
+
+```sh
+python runtracery.py grammars/prompt.json --easter-egg
+python runtracery.py grammars/prompt.json --no-easter-eggs
 ```
+
+Use `--help` to see all options. You can also supply a different Tracery grammar or a custom start token with `--start`.
+
+## Test
+
+Run the grammar, batch, repeatability, and Easter egg checks with:
+
+```sh
+python -m unittest discover -s tests
+```
+
+## Working with a prompt
+
+Don't treat the prompt as an instruction to obey. Treat it as material to push against:
+
+- Rewrite it as a tweet-sized provocation.
+- Mix it with an example, memory, or unrelated field.
+- Ask what changes if you follow it literally—or take it too far.
+- Keep the part that feels wrong long enough to learn why.
