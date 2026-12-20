@@ -2,7 +2,7 @@
 
 A playful prompt generator inspired by Oblique Strategies and procedural text. Instead of drawing from a fixed deck, it recombines creative operations, targets, points of view, constraints, and strange ingredients into new provocations.
 
-The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots. The grammar also includes collisions, growth prompts, calls to action, recipe prompts, reset rituals, mutations, and the original prompt families.
+The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots. The grammar also includes one-line cards, collisions, growth prompts, calls to action, recipe prompts, reset rituals, mutations, and the original prompt families.
 
 ## Install
 

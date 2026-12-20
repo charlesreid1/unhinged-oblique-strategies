@@ -51,6 +51,13 @@ class PromptGrammarTests(unittest.TestCase):
                     self.assertTrue(rendered.strip())
                     self.assertIsNone(TOKEN_PATTERN.search(rendered))
 
+    def test_a_quarter_of_prompts_are_short(self):
+        random.seed(2026)
+        grammar = make_tracery(self.rules)
+        samples = [grammar.flatten("#start#") for _ in range(4000)]
+        short = sum(len(prompt.split()) <= 8 for prompt in samples)
+        self.assertGreaterEqual(short / len(samples), 0.25)
+
     def run_cli(self, *arguments):
         return subprocess.run(
             [

@@ -11,7 +11,11 @@
     "#recipe_prompt#",
     "#reset_prompt#",
     "#prompt#",
-    "#prompt#"
+    "#prompt#",
+    "#card_prompt#",
+    "#card_prompt#",
+    "#card_prompt#",
+    "#card_prompt#"
   ],
   "easter_egg": [
     "WAT. The grammar has noticed you. Ask it a question it cannot answer.",
@@ -78,25 +82,49 @@
     "Imagine #scenario#. #operation.capitalize# #target#. #twist_instruction#",
     "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#."
   ],
+  "card_prompt": [
+    "#operation.capitalize# #target#.",
+    "#mutation.capitalize# the #artifact#.",
+    "Keep #quality#.",
+    "Use #material#.",
+    "Work without #resource#.",
+    "Ask #persona#.",
+    "Borrow from #domain#.",
+    "Be #thing#.",
+    "Honor the #failure_type#.",
+    "Finish in #time_limit#."
+  ],
   "collision_prompt": [
     "Combine #thing# with #thing#. #collision_question#",
     "Let #thing# solve the problem of #thing#. #collision_question#",
-    "Replace #target# with #thing#. #collision_question#"
+    "Replace #target# with #thing#. #collision_question#",
+    "Combine #thing# with #thing#.",
+    "Let #thing# solve the problem of #thing#.",
+    "Replace #target# with #thing#."
   ],
   "mutation_prompt": [
     "#mutation.capitalize# the #artifact#. Keep only #quality#. #mutation_question#",
     "Imagine the #artifact# was made by #persona#. #mutation_question#",
-    "Make the #artifact# behave like #thing#. #mutation_question#"
+    "Make the #artifact# behave like #thing#. #mutation_question#",
+    "#mutation.capitalize# the #artifact#. Keep only #quality#.",
+    "Imagine the #artifact# was made by #persona#.",
+    "Make the #artifact# behave like #thing#."
   ],
   "ritual_prompt": [
     "For #duration#, #ritual_action#. #reveal#",
     "Refuse to #forbidden_action#; #ritual_action#. #reveal#",
-    "Make a tiny ceremony of #target#. #reveal#"
+    "Make a tiny ceremony of #target#. #reveal#",
+    "For #duration#, #ritual_action#.",
+    "Refuse to #forbidden_action#; #ritual_action#.",
+    "Make a tiny ceremony of #target#."
   ],
   "micro_prompt": [
     "Before doing anything else, #micro_action#. #micro_question#",
     "Change exactly one #small_thing#. #micro_question#",
-    "Spend #duration# considering a single #small_thing#. Then stop. #micro_question#"
+    "Spend #duration# considering a single #small_thing#. Then stop. #micro_question#",
+    "Before doing anything else, #micro_action#.",
+    "Change exactly one #small_thing#.",
+    "Spend #duration# considering a single #small_thing#. Then stop."
   ],
   "bloom_prompt": [
     "Name the smallest living part of the idea. What conditions would help it spread?",
