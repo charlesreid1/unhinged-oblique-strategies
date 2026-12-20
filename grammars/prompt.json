@@ -1,7 +1,6 @@
 {
   "start": [
     "#combinatorial_prompt#",
-    "#combinatorial_prompt#",
     "#collision_prompt#",
     "#mutation_prompt#",
     "#ritual_prompt#",
@@ -80,7 +79,9 @@
   "combinatorial_prompt": [
     "First, try to #operation# #target#. Then #lens_instruction#. Finally, #constraint_instruction#.",
     "Imagine #scenario#. #operation.capitalize# #target#. #twist_instruction#",
-    "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#."
+    "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#.",
+    "#operation.capitalize# #target#. Then #lens_instruction#.",
+    "Give #target# to #persona#. #constraint_instruction.capitalize#."
   ],
   "card_prompt": [
     "#operation.capitalize# #target#.",
