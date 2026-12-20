@@ -93,7 +93,7 @@
   }
 
   try {
-    const rules = await fetch("../grammars/prompt.json").then(r => r.json());
+    const rules = await fetch("grammars/prompt.json").then(r => r.json());
     show(draw(rules).trim());
   } catch (err) {
     console.error(err);

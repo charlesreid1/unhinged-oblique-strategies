@@ -9,8 +9,8 @@ The first compositional template combines 50 operations, 50 targets, 22 lenses, 
 Requires Python 3 and the dependencies in `requirements.txt`.
 
 ```sh
-git clone https://github.com/charlesreid1/oblique-strategies
-cd oblique-strategies
+git clone https://github.com/charlesreid1/unhinged-oblique-strategies
+cd unhinged-oblique-strategies
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -42,15 +42,13 @@ Use `--help` to see all options. You can also supply a different Tracery grammar
 
 ## Web app
 
-`web/index.html` draws one strategy from `grammars/prompt.json` in the browser with [tracery-grammar](https://www.npmjs.com/package/tracery-grammar), the original JavaScript Tracery, and shows the strategy on a random dark gradient. Refresh the page for a new strategy. The page keeps the command line's 1% chance of an Easter egg prompt.
+https://charlesreid1.github.io/unhinged-oblique-strategies/ shows one strategy at a time. `index.html` draws the strategy from `grammars/prompt.json` in the browser with [tracery-grammar](https://www.npmjs.com/package/tracery-grammar), the original JavaScript Tracery, and shows it on a random dark gradient. Refresh the page for a new strategy. The page keeps the command line's 1% chance of an Easter egg prompt.
 
-Serve the repo root, since the page fetches `../grammars/prompt.json`:
+GitHub Pages serves the repo root of `main`. To run the page locally, serve the repo root and open http://localhost:8000/:
 
 ```sh
 python -m http.server 8000
 ```
-
-Then open http://localhost:8000/web/.
 
 ## Test
 
