@@ -1,7 +1,6 @@
 {
   "start": [
     "#combinatorial_prompt#",
-    "#combinatorial_prompt#",
     "#collision_prompt#",
     "#mutation_prompt#",
     "#ritual_prompt#",
@@ -80,7 +79,9 @@
   "combinatorial_prompt": [
     "First, try to #operation# #target#. Then #lens_instruction#. Finally, #constraint_instruction#.",
     "Imagine #scenario#. #operation.capitalize# #target#. #twist_instruction#",
-    "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#."
+    "Give #target# to #persona#. #lens_instruction.capitalize#. #constraint_instruction.capitalize#.",
+    "#operation.capitalize# #target#. Then #lens_instruction#.",
+    "Give #target# to #persona#. #constraint_instruction.capitalize#."
   ],
   "card_prompt": [
     "#operation.capitalize# #target#.",
@@ -141,7 +142,7 @@
     "What is the smallest next action? Who can do it in #time_limit#?",
     "Make the next step visible: #action_step#. How will you know it happened?",
     "Before explaining the idea, #action_step#. What changed?",
-    "Remove every reason to delay #action_step# except one. Keep that one.",
+    "Clear away every reason to wait, then #action_step#.",
     "Make an invitation, not an instruction. What action should someone take next?",
     "Turn the insight into one verb. What can someone do before they agree with you?"
   ],

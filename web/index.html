@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oblique Strategies</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg, #2b2d42);
+    color: #fff;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-weight: 200;
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    max-width: 32ch;
+    padding: 2rem;
+    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-wrap: balance;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+  }
+  main.shown {
+    opacity: 1;
+  }
+  /* The ring appears only when loading takes longer than 0.4 seconds. */
+  .ring {
+    position: fixed;
+    top: calc(50% - 1.75rem);
+    left: calc(50% - 1.75rem);
+    width: 3.5rem;
+    height: 3.5rem;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 1.5px solid rgb(255 255 255 / 0.18);
+    border-top-color: #fff;
+    opacity: 0;
+    animation: appear 0.4s ease 0.4s forwards, spin 1.1s linear infinite;
+    transition: opacity 0.4s ease;
+  }
+  .ring.done {
+    animation: none;
+    opacity: 0;
+  }
+  @keyframes appear {
+    to { opacity: 1; }
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+</style>
+</head>
+<body>
+<div class="ring" id="ring" role="status" aria-label="Loading"></div>
+<main id="strategy" aria-live="polite"></main>
+<script>
+  // Dark pastel gradient: low saturation, low lightness, so white text keeps at least 6:1 contrast on every hue.
+  const hue = Math.random() * 360;
+  const spread = 40 + Math.random() * 80;
+  const stop = (h, l) => `hsl(${(h % 360).toFixed(0)} 32% ${l}%)`;
+  document.body.style.setProperty("--bg",
+    `linear-gradient(${Math.floor(Math.random() * 360)}deg, ` +
+    `${stop(hue, 22)}, ${stop(hue + spread / 2, 26)}, ${stop(hue + spread, 30)})`);
+</script>
+<script type="module">
+  import tracery from "https://cdn.jsdelivr.net/npm/tracery-grammar@2.8.4/+esm";
+
+  const out = document.getElementById("strategy");
+
+  function show(text) {
+    document.getElementById("ring").classList.add("done");
+    out.textContent = text;
+    out.className = "shown";
+  }
+
+  // Same draw as runtracery.py: a 1% chance of a hidden Easter egg prompt.
+  function draw(rules) {
+    const grammar = tracery.createGrammar(rules);
+    grammar.addModifiers(tracery.baseEngModifiers);
+    grammar.addModifiers({ lowercase: s => s.toLowerCase() });
+    const egg = "easter_egg" in rules && Math.random() < 0.01;
+    return grammar.flatten(egg ? "#easter_egg#" : "#start#");
+  }
+
+  try {
+    const rules = await fetch("../grammars/prompt.json").then(r => r.json());
+    show(draw(rules).trim());
+  } catch (err) {
+    console.error(err);
+    show("The strategy failed to load. Refresh to try again.");
+  }
+</script>
+</body>
+</html>

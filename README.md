@@ -40,6 +40,18 @@ python runtracery.py grammars/prompt.json --no-easter-eggs
 
 Use `--help` to see all options. You can also supply a different Tracery grammar or a custom start token with `--start`.
 
+## Web app
+
+`web/index.html` draws one strategy from `grammars/prompt.json` in the browser with [tracery-grammar](https://www.npmjs.com/package/tracery-grammar), the original JavaScript Tracery, and shows the strategy on a random dark gradient. Refresh the page for a new strategy. The page keeps the command line's 1% chance of an Easter egg prompt.
+
+Serve the repo root, since the page fetches `../grammars/prompt.json`:
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000/web/.
+
 ## Test
 
 Run the grammar, batch, repeatability, and Easter egg checks with:
