@@ -142,7 +142,7 @@
     "What is the smallest next action? Who can do it in #time_limit#?",
     "Make the next step visible: #action_step#. How will you know it happened?",
     "Before explaining the idea, #action_step#. What changed?",
-    "Remove every reason to delay #action_step# except one. Keep that one.",
+    "Clear away every reason to wait, then #action_step#.",
     "Make an invitation, not an instruction. What action should someone take next?",
     "Turn the insight into one verb. What can someone do before they agree with you?"
   ],
