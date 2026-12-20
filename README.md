@@ -1,4 +1,4 @@
-# Oblique Strategies, generated
+# Oblique Strategies, unhinged
 
 A playful prompt generator inspired by Oblique Strategies and procedural text. Instead of drawing from a fixed deck, it recombines creative operations, targets, points of view, constraints, and strange ingredients into new provocations.
 
