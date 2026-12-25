@@ -31,16 +31,14 @@ class PromptGrammarTests(unittest.TestCase):
         self.assertFalse(references - self.rules.keys())
 
     def test_main_template_has_over_a_million_slot_combinations(self):
-        dimensions = (
-            "operation",
-            "target",
-            "lens_instruction",
-            "constraint_instruction",
+        operations = sum(
+            len(self.rules[sub_list])
+            for sub_list in ("build_operation", "break_operation", "shift_operation")
         )
-        combinations = 1
-        for dimension in dimensions:
+        combinations = operations
+        for dimension in ("target", "lens_instruction", "constraint_instruction"):
             combinations *= len(self.rules[dimension])
-        self.assertEqual(combinations, 1_430_000)
+        self.assertEqual(combinations, 3_088_800)
 
     def test_every_grammar_entry_expands_without_unresolved_tokens(self):
         random.seed(2026)

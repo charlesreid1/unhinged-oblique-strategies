@@ -2,7 +2,13 @@
 
 A playful prompt generator inspired by Oblique Strategies and procedural text. Instead of drawing from a fixed deck, it recombines creative operations, targets, points of view, constraints, and strange ingredients into new provocations.
 
-The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots.
+The first compositional template combines 108 operations, 50 targets, 22 lenses, and 26 constraints: **3,088,800 base combinations**, before accounting for the additional choices nested inside its slots.
+
+Three word lists are split into sub-lists that pull in different directions, and some templates draw from a single sub-list:
+
+- **Operations:** `build_operation` (35 verbs that grow or honor), `break_operation` (36 verbs that remove or damage), and `shift_operation` (37 verbs that move or disguise). `operation` draws from all three. A duality prompt puts a build verb under its first label and a break verb under its second label.
+- **Things:** `creature_thing`, `object_thing`, `place_thing`, and `idea_thing`, 22 to 26 entries each. `thing` draws from all four. Behave-like prompts take a creature, replace prompts take an object, solve-the-problem prompts take a place, and combine prompts take an idea.
+- **Attributes:** `design_attribute`, `texture_attribute`, `mood_attribute`, and `time_attribute`, 22 or 23 words each. "Make it X, yet Y" pairs a design word with a mood, "How can it be both X and Y" pairs a texture with a time, and "using only X materials" takes a texture.
 
 The grammar sorts its lines into tiers by how many distinct outputs each line can produce, and `start` draws the tiers so that lines with many slots fill most prompts and fixed sentences stay rare:
 
