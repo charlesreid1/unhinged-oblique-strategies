@@ -2,7 +2,15 @@
 
 A playful prompt generator inspired by Oblique Strategies and procedural text. Instead of drawing from a fixed deck, it recombines creative operations, targets, points of view, constraints, and strange ingredients into new provocations.
 
-The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots. The grammar also includes one-line cards, collisions, growth prompts, calls to action, recipe prompts, reset rituals, mutations, and the original prompt families.
+The first compositional template combines 50 operations, 50 targets, 22 lenses, and 26 constraints: **1,430,000 base combinations**, before accounting for the additional choices nested inside its slots.
+
+The grammar sorts its lines into tiers by how many distinct outputs each line can produce, and `start` draws the tiers so that lines with many slots fill most prompts and fixed sentences stay rare:
+
+- **`long_prompt`, 10 of 17 draws:** lines with at least 1,000 outputs each, usually longer than eight words
+- **`short_prompt`, 6 of 17 draws:** lines with at least 400 outputs each, usually eight words or fewer
+- **`rare_prompt`, 1 of 17 draws:** `narrow_prompt` (lines with 100 to 999 outputs) twice as often as `fixed_prompt` (static sentences and lines with one small slot, under 100 outputs each)
+
+Two draws match about once in 50,000 pairs. Put a new line in the tier that fits its output count; the tests check each tier's bounds and the match rate.
 
 ## Install
 

@@ -4,6 +4,7 @@ import re
 import subprocess
 import sys
 import unittest
+from collections import Counter
 from pathlib import Path
 
 from runtracery import make_tracery
@@ -50,6 +51,44 @@ class PromptGrammarTests(unittest.TestCase):
                     rendered = grammar.flatten(entry)
                     self.assertTrue(rendered.strip())
                     self.assertIsNone(TOKEN_PATTERN.search(rendered))
+
+    def outputs_and_match_chance(self, rule_name):
+        """Distinct outputs of a rule, and the chance two draws from it match."""
+        entries = Counter(self.rules[rule_name])
+        draws = len(self.rules[rule_name])
+        outputs, match_chance = 0, 0.0
+        for entry, copies in entries.items():
+            entry_outputs, entry_match = self.entry_outputs_and_match_chance(entry)
+            outputs += entry_outputs
+            match_chance += (copies / draws) ** 2 * entry_match
+        return outputs, match_chance
+
+    def entry_outputs_and_match_chance(self, entry):
+        outputs, match_chance = 1, 1.0
+        for rule_name in TOKEN_PATTERN.findall(entry):
+            rule_outputs, rule_match = self.outputs_and_match_chance(rule_name)
+            outputs *= rule_outputs
+            match_chance *= rule_match
+        return outputs, match_chance
+
+    def test_each_tier_holds_lines_with_its_output_count(self):
+        bounds = {
+            "long_prompt": (1_000, None),
+            "short_prompt": (400, None),
+            "narrow_prompt": (100, 999),
+            "fixed_prompt": (1, 99),
+        }
+        for tier, (low, high) in bounds.items():
+            for entry in self.rules[tier]:
+                with self.subTest(tier=tier, entry=entry):
+                    outputs, _ = self.entry_outputs_and_match_chance(entry)
+                    self.assertGreaterEqual(outputs, low)
+                    if high is not None:
+                        self.assertLessEqual(outputs, high)
+
+    def test_two_draws_match_less_than_once_in_40000(self):
+        _, match_chance = self.outputs_and_match_chance("start")
+        self.assertLess(match_chance, 1 / 40_000)
 
     def test_a_quarter_of_prompts_are_short(self):
         random.seed(2026)
